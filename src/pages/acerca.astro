@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base titulo="Método">
+  <section class="band">
+    <div class="ancho prosa">
+      <h1>Cómo se elabora cada ficha</h1>
+      <p class="lead">Todas las fichas siguen la misma plantilla y se apoyan en la mejor evidencia disponible.</p>
+
+      <h2>Jerarquía de fuentes</h2>
+      <ol>
+        <li>Guías de práctica clínica recientes y de calidad (p. ej. JOSPT/APTA, KNGF, NICE).</li>
+        <li>Declaraciones de consenso internacionales.</li>
+        <li>Revisiones sistemáticas y metaanálisis, preferiblemente de los últimos 5–8 años.</li>
+        <li>Ensayos clínicos aleatorizados relevantes.</li>
+        <li>Revisiones narrativas solo para conceptos (terminología, modelos fisiopatológicos).</li>
+      </ol>
+
+      <h2>Estructura obligatoria</h2>
+      <p>Definición · Epidemiología · Etiología y factores de riesgo · Patogenia y fisiopatología · Clínica · Exploración · Diagnóstico diferencial · Pruebas complementarias · Abordaje fisioterapéutico · Pronóstico · Puntos clave.</p>
+
+      <h2>Nivel de evidencia</h2>
+      <p><strong>Alto</strong>: el abordaje se apoya en guías de calidad y metaanálisis concordantes. <strong>Moderado</strong>: hay guías o revisiones, pero con discrepancias o certeza moderada. <strong>Bajo</strong>: evidencia escasa o basada sobre todo en consenso de expertos.</p>
+
+      <h2>Revisión</h2>
+      <p>Cada ficha indica la fecha de su última revisión. Se recomienda revisarlas cada 12–24 meses o cuando se publique una guía nueva.</p>
+    </div>
+  </section>
+</Base>
+<style>.prosa { max-width: 70ch; } .prosa h2 { margin-top: 1.6em; }</style>

@@ -1,0 +1,73 @@
+/*
+  VOICE   clínico, sereno, de atlas anatómico: mucho aire, detalle fino
+  IDEA    lámina de un atlas de anatomía: figura grande con puntos numerados
+  PICTURE silueta anterior/posterior con puntos que laten por región
+  COLOUR  blanco de lámina, tinta casi negra, rojo músculo como único acento
+  TYPE    sans humanista del sistema; títulos grandes, cuerpo 17px
+*/
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #111517);
+  --panel: light-dark(#f6f3f2, #1a2024);
+  --ink: light-dark(#17191c, #eceae8);
+  --suave: light-dark(#5d6166, #a3a8ad);
+  --linea: light-dark(#d9d3d1, #344047);
+  --acento: light-dark(#b3343a, #f0757a);
+  --acento-fondo: light-dark(#fbeeee, #3a1d20);
+  --piel: light-dark(#f4ebe7, #2b353c);
+  --piel-sombra: light-dark(#e6d7d1, #1f272c);
+  --alerta: light-dark(#8a1c22, #ffb1b4);
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--sans); overflow-x: clip; }
+a { color: inherit; }
+img, svg { max-width: 100%; }
+
+.barra {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px;
+  padding: 12px max(5vw, 16px); border-bottom: 1px solid var(--linea);
+  position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(8px);
+}
+.marca { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; text-decoration: none; }
+.barra nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.barra nav a { text-decoration: none; padding: 10px 12px; border-radius: 8px; color: var(--suave); font-size: 15px; }
+.barra nav a:hover { background: var(--panel); color: var(--ink); }
+
+.band { padding: clamp(28px, 4vw, 64px) max(5vw, 16px); }
+.ancho { max-width: 1240px; margin: 0 auto; }
+h1, h2, h3 { line-height: 1.12; text-wrap: balance; margin: 0 0 .5em; }
+h1 { font-size: clamp(32px, 5vw, 50px); letter-spacing: -.02em; }
+h2 { font-size: 26px; letter-spacing: -.01em; }
+h3 { font-size: 19px; }
+p { margin: 0 0 1em; }
+.lead { font-size: 19px; color: var(--suave); max-width: 60ch; }
+.pequeño { font-size: 14px; color: var(--suave); }
+
+.chip { display: inline-block; font-size: 13px; padding: 3px 10px; border-radius: 99px; background: var(--panel); color: var(--suave); white-space: nowrap; }
+.chip.rojo { background: var(--acento-fondo); color: var(--acento); }
+
+input[type='search'] {
+  width: 100%; font: inherit; font-size: 17px; padding: 13px 16px; border-radius: 12px;
+  border: 1.5px solid var(--linea); background: var(--bg); color: var(--ink);
+}
+input[type='search']:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+
+.pie { padding: 32px max(5vw, 16px) 48px; border-top: 1px solid var(--linea); color: var(--suave); font-size: 14px; }
+.pie p { max-width: 70ch; }
+
+pre, .scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+th { font-weight: 600; }
+@media (max-width: 600px) {
+  table { font-size: 14px; }
+  .stack thead { display: none; }
+  .stack tr { display: grid; padding-block: 10px; border-bottom: 1px solid var(--linea); }
+  .stack td { display: flow-root; border: 0; padding: 3px 0; padding-inline-start: 8em; }
+  .stack td::before { content: attr(data-l); float: inline-start; width: 7.5em; margin-inline-start: -8em; font-weight: 600; color: var(--suave); }
+}

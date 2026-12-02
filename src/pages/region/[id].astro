@@ -1,0 +1,71 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import MapaCorporal from '../../components/MapaCorporal.astro';
+import { REGIONES, type Region } from '../../data/regiones';
+import { url, fmtFecha, EVID } from '../../lib/url';
+
+export function getStaticPaths() {
+  return REGIONES.map((r) => ({ params: { id: r.id }, props: { region: r } }));
+}
+
+const { region } = Astro.props as { region: Region };
+const todas = await getCollection('patologias', ({ data }) => !data.borrador);
+const conteo: Record<string, number> = {};
+for (const f of todas) conteo[f.data.region] = (conteo[f.data.region] ?? 0) + 1;
+const orden = { 'muy frecuente': 0, frecuente: 1, 'poco frecuente': 2 };
+const fichas = todas
+  .filter((f) => f.data.region === region.id)
+  .sort((a, b) => orden[a.data.frecuencia] - orden[b.data.frecuencia] || a.data.titulo.localeCompare(b.data.titulo));
+---
+<Base titulo={region.nombre} descripcion={region.descripcion}>
+  <section class="band">
+    <div class="ancho rejilla">
+      <div>
+        <p class="pequeño"><a href={url()}>Regiones</a> / {region.nombre}</p>
+        <h1>{region.nombre}</h1>
+        <p class="lead">{region.descripcion}</p>
+
+        {fichas.length === 0 ? (
+          <div class="vacio">
+            <h2>Región en preparación</h2>
+            <p>Todavía no hay fichas publicadas aquí. Para añadir una, abre el proyecto en Claude Code y usa <code>/nueva-patologia</code>.</p>
+          </div>
+        ) : (
+          <ul class="lista">
+            {fichas.map((f) => (
+              <li>
+                <a href={url(`patologia/${f.id}/`)}>
+                  <span class="t">{f.data.titulo}</span>
+                  <span class="r">{f.data.resumen}</span>
+                  <span class="meta">
+                    <span class="chip rojo">{f.data.frecuencia}</span>
+                    <span class="chip">Evidencia {EVID[f.data.nivelEvidencia]}</span>
+                    <span class="chip">Revisada {fmtFecha(f.data.revisado)}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+      <aside class="mini"><MapaCorporal conteo={conteo} activa={region.id} /></aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .rejilla { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+  .mini { position: sticky; top: 80px; }
+  .lista { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 12px; }
+  .lista a { display: grid; gap: 8px; padding: 20px; border: 1px solid var(--linea); border-radius: 14px; text-decoration: none; }
+  .lista a:hover { border-color: var(--acento); }
+  .t { font-size: 21px; font-weight: 650; line-height: 1.2; }
+  .r { color: var(--suave); font-size: 16px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; }
+  .vacio { margin-top: 24px; padding: 24px; border-radius: 14px; background: var(--panel); }
+  @media (max-width: 860px) {
+    .rejilla { grid-template-columns: minmax(0, 1fr); }
+    .mini { position: static; order: -1; max-width: 360px; }
+  }
+</style>

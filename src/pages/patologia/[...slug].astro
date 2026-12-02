@@ -1,0 +1,121 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { regionPorId } from '../../data/regiones';
+import { url, fmtFecha, EVID } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const fichas = await getCollection('patologias', ({ data }) => !data.borrador);
+  return fichas.map((f) => ({ params: { slug: f.id }, props: { ficha: f } }));
+}
+
+const { ficha } = Astro.props;
+const d = ficha.data;
+const region = regionPorId(d.region)!;
+const { Content, headings } = await render(ficha);
+const secciones = headings.filter((h) => h.depth === 2);
+---
+<Base titulo={d.titulo} descripcion={d.resumen}>
+  <article>
+    <header class="band cabecera">
+      <div class="ancho">
+        <p class="pequeño"><a href={url()}>Regiones</a> / <a href={url(`region/${region.id}/`)}>{region.nombre}</a></p>
+        <h1>{d.titulo}</h1>
+        {d.alias.length > 0 && <p class="alias">También: {d.alias.join(' · ')}</p>}
+        <p class="lead">{d.resumen}</p>
+        <div class="meta">
+          <span class="chip rojo">{d.frecuencia}</span>
+          <span class="chip">Evidencia {EVID[d.nivelEvidencia]}</span>
+          {d.cie11 && <span class="chip">CIE-11 {d.cie11}</span>}
+          <span class="chip">Revisada {fmtFecha(d.revisado)}</span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="indice scroll" aria-label="Secciones">
+      <div class="ancho fila">
+        {secciones.map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}
+        <a href="#referencias">Referencias</a>
+      </div>
+    </nav>
+
+    <div class="band">
+      <div class="ancho cuerpo">
+        <div class="prosa">
+          <Content />
+
+          <h2 id="referencias">Referencias</h2>
+          <ol class="refs">
+            {d.referencias.map((r, i) => (
+              <li id={`ref-${i + 1}`}>
+                {r.cita}{' '}
+                <span class="chip">{r.tipo}</span>{' '}
+                {r.pmid && <a href={`https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/`} rel="noopener">PubMed {r.pmid}</a>}
+                {r.doi && <> · <a href={`https://doi.org/${r.doi}`} rel="noopener">DOI</a></>}
+                {r.url && <> · <a href={r.url} rel="noopener">Enlace</a></>}
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <aside class="lateral">
+          <section class="caja alerta">
+            <h3>Banderas rojas</h3>
+            <p class="pequeño">Derivar a valoración médica si aparecen:</p>
+            <ul>{d.banderasRojas.map((b) => <li>{b}</li>)}</ul>
+          </section>
+          {d.tests.length > 0 && (
+            <section class="caja">
+              <h3>Tests clínicos</h3>
+              <dl>{d.tests.map((t) => <><dt>{t.nombre}</dt><dd>{t.utilidad}</dd></>)}</dl>
+            </section>
+          )}
+          {d.escalas.length > 0 && (
+            <section class="caja">
+              <h3>Escalas recomendadas</h3>
+              <ul>{d.escalas.map((e) => <li>{e}</li>)}</ul>
+            </section>
+          )}
+        </aside>
+      </div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .cabecera { background: var(--panel); }
+  .alias { color: var(--suave); font-size: 15px; margin-top: -4px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; }
+  .indice { border-block: 1px solid var(--linea); background: var(--bg); padding-inline: max(5vw, 16px); }
+  .fila { display: flex; gap: 4px; padding-block: 6px; }
+  .indice a:first-child { margin-left: -12px; }
+  .indice a { flex: none; padding: 10px 12px; font-size: 14px; text-decoration: none; color: var(--suave); border-radius: 8px; white-space: nowrap; }
+  .indice a:hover { background: var(--panel); color: var(--ink); }
+  @media (min-width: 900px) { .indice { position: sticky; top: 61px; z-index: 4; } }
+
+  .cuerpo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 330px); gap: 48px; align-items: start; }
+  .lateral { position: sticky; top: 130px; display: grid; gap: 14px; }
+  .caja { padding: 18px 20px; border-radius: 14px; background: var(--panel); font-size: 15px; }
+  .caja ul { margin: 0; padding-left: 1.1em; }
+  .caja li { margin-bottom: 6px; }
+  .alerta { background: var(--acento-fondo); }
+  .alerta h3 { color: var(--alerta); }
+  dl { margin: 0; } dt { font-weight: 650; } dd { margin: 0 0 10px; color: var(--suave); }
+
+  .prosa { max-width: 70ch; }
+  .prosa > :global(h2:first-child) { margin-top: 0; padding-top: 0; border-top: 0; }
+  .prosa :global(h2) { margin-top: 2em; padding-top: .6em; border-top: 1px solid var(--linea); }
+  .prosa :global(h3) { margin-top: 1.4em; }
+  .prosa :global(ul), .prosa :global(ol) { padding-left: 1.2em; }
+  .prosa :global(li) { margin-bottom: .35em; }
+  .prosa :global(table) { margin: 1em 0; }
+  .prosa :global(blockquote) { margin: 1em 0; padding: 12px 16px; border-left: 3px solid var(--acento); background: var(--panel); border-radius: 0 10px 10px 0; }
+  .prosa :global(sup a), .prosa :global(a.cita) { color: var(--acento); text-decoration: none; font-weight: 600; }
+  .refs { font-size: 15px; }
+  .refs li { margin-bottom: 10px; }
+  .refs a { color: var(--acento); }
+  @media (max-width: 900px) {
+    .cuerpo { grid-template-columns: minmax(0, 1fr); }
+    .lateral { position: static; order: -1; }
+  }
+</style>

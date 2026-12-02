@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { regionPorId } from '../data/regiones';
+import { url } from '../lib/url';
+
+const fichas = await getCollection('patologias', ({ data }) => !data.borrador);
+const indice = fichas.map((f) => ({
+  t: f.data.titulo,
+  a: f.data.alias.join(' · '),
+  r: regionPorId(f.data.region)?.nombre ?? '',
+  s: f.data.resumen,
+  u: url(`patologia/${f.id}/`),
+}));
+---
+<Base titulo="Buscar">
+  <section class="band">
+    <div class="ancho estrecho">
+      <h1>Buscar patología</h1>
+      <label for="q" class="pequeño">Nombre, sinónimo o región</label>
+      <input id="q" type="search" placeholder="p. ej. manguito, lumbalgia, esguince…" autocomplete="off" />
+      <p id="n" class="pequeño" aria-live="polite"></p>
+      <ul id="res" class="res"></ul>
+    </div>
+  </section>
+  <script is:inline type="application/json" id="datos" set:html={JSON.stringify(indice)} />
+  <script is:inline>
+    {
+      const datos = JSON.parse(document.getElementById('datos').textContent);
+      const q = document.getElementById('q'), res = document.getElementById('res'), n = document.getElementById('n');
+      const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+      const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+      const pintar = () => {
+        const t = norm(q.value.trim());
+        const lista = datos.filter((d) => !t || norm(`${d.t} ${d.a} ${d.r} ${d.s}`).includes(t));
+        n.textContent = lista.length ? `${lista.length} resultado${lista.length === 1 ? '' : 's'}` : 'Sin resultados. Prueba con otro término.';
+        res.innerHTML = lista.map((d) => `<li><a href="${esc(d.u)}"><strong>${esc(d.t)}</strong><span>${esc(d.r)}${d.a ? ' · ' + esc(d.a) : ''}</span></a></li>`).join('');
+      };
+      q.addEventListener('input', pintar);
+      pintar();
+    }
+  </script>
+</Base>
+
+<style>
+  .estrecho { max-width: 720px; }
+  .res { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; }
+  .res :global(a) { display: grid; gap: 2px; padding: 14px 16px; border: 1px solid var(--linea); border-radius: 12px; text-decoration: none; }
+  .res :global(a:hover) { border-color: var(--acento); }
+  .res :global(span) { color: var(--suave); font-size: 14px; }
+</style>

@@ -1,0 +1,61 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import MapaCorporal from '../components/MapaCorporal.astro';
+import { REGIONES } from '../data/regiones';
+import { url } from '../lib/url';
+
+const fichas = await getCollection('patologias', ({ data }) => !data.borrador);
+const conteo: Record<string, number> = {};
+for (const f of fichas) conteo[f.data.region] = (conteo[f.data.region] ?? 0) + 1;
+---
+<Base titulo="FisioAtlas">
+  <section class="band">
+    <div class="ancho portada">
+      <div class="texto">
+        <h1>Patologías frecuentes en fisioterapia, región a región</h1>
+        <p class="lead">
+          Toca una zona del cuerpo. Cada ficha recoge etiología, patogenia, clínica,
+          exploración, diagnóstico diferencial y abordaje por fases, con referencias de PubMed.
+        </p>
+        <p class="pequeño">{fichas.length} fichas publicadas · {Object.keys(conteo).length} de {REGIONES.length} regiones con contenido</p>
+      </div>
+      <MapaCorporal conteo={conteo} />
+    </div>
+  </section>
+
+  <section class="band regiones-band">
+    <div class="ancho">
+      <h2>Todas las regiones</h2>
+      <ul class="regiones">
+        {REGIONES.map((r) => (
+          <li>
+            <a href={url(`region/${r.id}/`)} class:list={{ vacia: !conteo[r.id] }}>
+              <span class="nombre">{r.nombre}</span>
+              <span class="desc">{r.descripcion}</span>
+              <span class="chip">{conteo[r.id] ? `${conteo[r.id]} ${conteo[r.id] === 1 ? 'ficha' : 'fichas'}` : 'En preparación'}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .portada { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+  .texto h1 { max-width: 14ch; }
+  .regiones-band { background: var(--panel); }
+  .regiones { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 12px; }
+  .regiones a { display: grid; gap: 6px; align-content: start; height: 100%; padding: 18px; border-radius: 14px; background: var(--bg); text-decoration: none; border: 1px solid var(--linea); transition: border-color .15s; }
+  .regiones a:hover { border-color: var(--acento); }
+  .regiones a.vacia { opacity: .72; }
+  .nombre { font-weight: 650; font-size: 18px; }
+  .desc { font-size: 15px; color: var(--suave); }
+  .regiones .chip { justify-self: start; margin-top: 4px; }
+  .regiones a:not(.vacia) .chip { background: var(--acento-fondo); color: var(--acento); }
+  @media (max-width: 760px) {
+    .portada { grid-template-columns: minmax(0, 1fr); }
+    .texto h1 { max-width: none; }
+  }
+</style>

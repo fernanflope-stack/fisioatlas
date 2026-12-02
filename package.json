@@ -1,0 +1,19 @@
+{
+  "name": "fisioatlas",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "npm run validar && astro build",
+    "preview": "astro preview",
+    "validar": "node scripts/validar-fichas.mjs"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.10",
+    "astro": "^7.4.14"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  }
+}

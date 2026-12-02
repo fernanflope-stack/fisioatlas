@@ -1,0 +1,93 @@
+---
+// Mapa corporal interactivo: silueta anterior y posterior con un punto por región.
+import { REGIONES } from '../data/regiones';
+import { url } from '../lib/url';
+
+interface Props {
+  conteo: Record<string, number>;
+  activa?: string;
+}
+const { conteo, activa } = Astro.props;
+
+// Media silueta izquierda (de cuello a entrepierna); la derecha se refleja.
+const mitad: [number, number][] = [
+  [93, 50], [91, 62], [78, 66], [64, 72], [54, 82], [49, 98], [46, 122], [43, 150],
+  [39, 176], [35, 205], [31, 228], [26, 244], [29, 257], [37, 253], [41, 236],
+  [46, 208], [51, 180], [55, 152], [60, 126], [66, 146], [68, 172], [67, 196],
+  [63, 216], [66, 252], [70, 292], [73, 330], [74, 366], [76, 398], [70, 414],
+  [73, 425], [92, 425], [94, 410], [93, 380], [95, 344], [97, 300], [99, 256],
+];
+const puntos = [...mitad, ...[...mitad].reverse().map(([x, y]) => [200 - x, y] as [number, number])];
+
+// Catmull-Rom cerrado -> curvas Bézier suaves
+function trazado(p: [number, number][]) {
+  const n = p.length;
+  let d = `M${p[0][0]},${p[0][1]}`;
+  for (let i = 0; i < n; i++) {
+    const p0 = p[(i - 1 + n) % n], p1 = p[i], p2 = p[(i + 1) % n], p3 = p[(i + 2) % n];
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += ` C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0]},${p2[1]}`;
+  }
+  return d + 'Z';
+}
+const cuerpo = trazado(puntos);
+const vistas = [
+  { id: 'anterior', dx: 0, etiqueta: 'Anterior' },
+  { id: 'posterior', dx: 220, etiqueta: 'Posterior' },
+] as const;
+---
+<figure class="mapa">
+  <svg viewBox="0 0 420 462" role="group" aria-label="Mapa corporal por regiones">
+    <defs>
+      <path id="cuerpo" d={cuerpo} />
+      <linearGradient id="luz" x1="0" x2="1">
+        <stop offset="0" stop-color="var(--piel-sombra)" />
+        <stop offset=".45" stop-color="var(--piel)" />
+        <stop offset="1" stop-color="var(--piel-sombra)" />
+      </linearGradient>
+    </defs>
+    {vistas.map((v) => (
+      <g transform={`translate(${v.dx} 0)`}>
+        <ellipse cx="100" cy="440" rx="44" ry="6" class="suelo" />
+        <use href="#cuerpo" fill="url(#luz)" class="silueta" />
+        <ellipse cx="100" cy="30" rx="18" ry="22" fill="url(#luz)" class="silueta" />
+        {v.id === 'posterior' ? (
+          <path d="M100 56 V232" class="guia" />
+        ) : (
+          <path d="M84 92 Q100 100 116 92 M100 120 V196" class="guia" />
+        )}
+        <text x="100" y="458" class="vista">{v.etiqueta}</text>
+        {REGIONES.filter((r) => r.vista === v.id).map((r) => {
+          const n = conteo[r.id] ?? 0;
+          return (
+            <a href={url(`region/${r.id}/`)} class:list={['punto', { vacio: n === 0, activa: activa === r.id }]}>
+              <title>{`${r.nombre} · ${n} ${n === 1 ? 'ficha' : 'fichas'}`}</title>
+              <circle cx={r.x} cy={r.y} r="15" class="halo" />
+              <circle cx={r.x} cy={r.y} r="7.5" class="nucleo" />
+            </a>
+          );
+        })}
+      </g>
+    ))}
+  </svg>
+</figure>
+
+<style>
+  .mapa { margin: 0; }
+  svg { width: 100%; height: auto; max-height: 560px; display: block; }
+  .silueta { stroke: var(--linea); stroke-width: 1.2; }
+  .suelo { fill: var(--linea); opacity: .25; }
+  .guia { fill: none; stroke: var(--linea); stroke-width: 1; stroke-dasharray: 2 4; }
+  .vista { font: 600 13px/1 var(--sans); fill: var(--suave); text-anchor: middle; }
+  .punto .halo { fill: var(--acento); opacity: .18; transform-box: fill-box; transform-origin: center; animation: latido 2.6s ease-in-out infinite; }
+  .punto .nucleo { fill: var(--acento); stroke: var(--bg); stroke-width: 2.5; }
+  .punto.vacio .nucleo { fill: var(--bg); stroke: var(--suave); stroke-width: 2; }
+  .punto.vacio .halo { opacity: 0; animation: none; }
+  .punto.activa .halo { opacity: .35; }
+  .punto:hover .nucleo, .punto:focus-visible .nucleo { r: 10; }
+  .punto:focus-visible { outline: none; }
+  .punto:focus-visible .halo { opacity: .5; }
+  @keyframes latido { 50% { transform: scale(1.35); opacity: .05; } }
+  @media (prefers-reduced-motion: reduce) { .punto .halo { animation: none; } }
+</style>
