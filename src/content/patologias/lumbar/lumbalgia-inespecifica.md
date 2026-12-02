@@ -55,6 +55,18 @@ referencias:
     pmid: "21963002"
     doi: 10.1016/S0140-6736(11)60937-9
     tipo: ensayo clínico
+  - cita: "van der Windt DA, Simons E, Riphagen II et al. Physical examination for lumbar radiculopathy due to disc herniation in patients with low-back pain. Cochrane Database Syst Rev. 2010;(2):CD007431."
+    pmid: "20166095"
+    doi: 10.1002/14651858.CD007431.pub2
+    tipo: revisión sistemática
+  - cita: "Downie A, Williams CM, Henschke N et al. Red flags to screen for malignancy and fracture in patients with low back pain: systematic review. BMJ. 2013;347:f7095."
+    pmid: "24335669"
+    doi: 10.1136/bmj.f7095
+    tipo: revisión sistemática
+  - cita: "Maselli F, Palladino M, Barbari V et al. The diagnostic value of Red Flags in thoracolumbar pain: a systematic review. Disabil Rehabil. 2022;44(8):1190-1206."
+    pmid: "32813559"
+    doi: 10.1080/09638288.2020.1804626
+    tipo: revisión sistemática
 ---
 
 ## Definición
@@ -103,6 +115,39 @@ La lumbalgia se entiende desde un **modelo biopsicosocial** [1]:
 3. Exploración neurológica si hay dolor irradiado a la pierna.
 4. Movilidad lumbar, patrón de movimiento y respuesta del dolor al movimiento repetido.
 5. Valoración funcional: tareas que el paciente evita o le cuestan.
+
+## Diagnóstico
+
+### Criterios diagnósticos
+
+La lumbalgia inespecífica es un **diagnóstico de exclusión** tras el triaje [1]:
+
+1. Dolor lumbar con o sin dolor referido que no pasa de la rodilla.
+2. Sin signos de compromiso radicular (o, si los hay, se clasifica como síndrome radicular) [5].
+3. Sin banderas rojas que sugieran fractura, cáncer, infección, cauda equina o enfermedad inflamatoria.
+
+Después del diagnóstico, **estratifica el pronóstico** con STarT Back (riesgo bajo, medio o alto) [6].
+
+### Precisión de los tests y de las banderas rojas
+
+| Prueba o dato | Sensibilidad | Especificidad | Para qué sirve |
+| --- | --- | --- | --- |
+| Elevación de la pierna recta (Lasègue) | 92 % | 28 % | **Descartar** hernia discal con radiculopatía si es negativo; datos de población quirúrgica [7] |
+| Lasègue cruzado | 28 % | 90 % | **Confirmar** radiculopatía por hernia si es positivo [7] |
+| Pruebas neurológicas aisladas (fuerza, reflejos, sensibilidad) | baja | variable | Rinden poco por separado; mejoran combinadas [7] |
+
+| Bandera roja | Probabilidad de patología grave si está presente |
+| --- | --- |
+| Antecedente de cáncer | ≈ 33 % de probabilidad de malignidad vertebral [8] |
+| Uso prolongado de corticoides | ≈ 33 % de probabilidad de fractura [8] |
+| Traumatismo grave | ≈ 11 % de probabilidad de fractura [8] |
+| Varias banderas rojas de fractura a la vez | hasta ≈ 90 % de probabilidad de fractura [8] |
+
+### Razonamiento clínico
+
+- Muchas banderas rojas que aparecen en las guías apenas cambian la probabilidad de fractura o cáncer cuando están aisladas [8]. **La combinación de varias** es lo que aumenta de verdad la sospecha [9].
+- Los síntomas de cauda equina (anestesia en silla de montar, alteración de esfínteres) no se valoran por probabilidad: obligan a derivar a urgencias.
+- Los hallazgos de imagen degenerativos no confirman el origen del dolor, por eso la imagen no forma parte del diagnóstico habitual [2].
 
 ## Diagnóstico diferencial
 

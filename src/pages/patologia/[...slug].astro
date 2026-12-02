@@ -80,6 +80,16 @@ const secciones = headings.filter((h) => h.depth === 2);
       </div>
     </div>
   </article>
+  <script is:inline>
+    {
+      // En móvil las tablas se apilan: cada celda muestra el nombre de su columna.
+      for (const t of document.querySelectorAll('.prosa table')) {
+        const cab = [...t.querySelectorAll('thead th')].map((th) => th.textContent.trim());
+        for (const tr of t.querySelectorAll('tbody tr'))
+          [...tr.children].forEach((td, i) => (td.dataset.l = cab[i] || ''));
+      }
+    }
+  </script>
 </Base>
 
 <style>
@@ -114,6 +124,15 @@ const secciones = headings.filter((h) => h.depth === 2);
   .refs { font-size: 15px; }
   .refs li { margin-bottom: 10px; }
   .refs a { color: var(--acento); }
+  @media (max-width: 600px) {
+    .prosa :global(table) { font-size: 15px; }
+    .prosa :global(thead) { display: none; }
+    .prosa :global(tr) { display: grid; padding-block: 10px; border-bottom: 1px solid var(--linea); }
+    .prosa :global(td) { display: flow-root; border: 0; padding: 2px 0 2px 7.5em; }
+    .prosa :global(td::before) { content: attr(data-l); float: left; width: 7em; margin-left: -7.5em; font-weight: 600; color: var(--suave); font-size: 13px; padding-top: 2px; }
+    .prosa :global(td:first-child) { font-weight: 650; padding-left: 0; }
+    .prosa :global(td:first-child::before) { content: none; }
+  }
   @media (max-width: 900px) {
     .cuerpo { grid-template-columns: minmax(0, 1fr); }
     .lateral { position: static; order: -1; }

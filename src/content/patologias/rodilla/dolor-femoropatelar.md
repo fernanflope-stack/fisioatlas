@@ -47,6 +47,14 @@ referencias:
     pmid: "33533400"
     doi: 10.1093/ptj/pzab021
     tipo: revisión sistemática
+  - cita: "Nunes GS, Stapait EL, Kirsten MH et al. Clinical test for diagnosis of patellofemoral pain syndrome: Systematic review with meta-analysis. Phys Ther Sport. 2013;14(1):54-9."
+    pmid: "23232069"
+    doi: 10.1016/j.ptsp.2012.11.003
+    tipo: metaanálisis
+  - cita: "Cook C, Mabry L, Reiman MP et al. Best tests/clinical findings for screening and diagnosis of patellofemoral pain syndrome: a systematic review. Physiotherapy. 2012;98(2):93-100."
+    pmid: "22507358"
+    doi: 10.1016/j.physio.2011.09.001
+    tipo: revisión sistemática
 ---
 
 ## Definición
@@ -92,6 +100,33 @@ El origen es **multifactorial**; se combinan factores locales, proximales, dista
 5. **Control del movimiento**: alineación de la rodilla en sentadilla unipodal o step-down.
 6. **Pie**: valorar pronación y movilidad del tobillo.
 7. **Factores psicosociales**: kinesiofobia y catastrofismo en casos persistentes [2].
+
+## Diagnóstico
+
+### Criterios diagnósticos
+
+Según el consenso internacional, el dolor femoropatelar se diagnostica cuando hay [1]:
+
+1. Dolor **alrededor o detrás de la rótula**.
+2. Que se agrava con **al menos una actividad que carga la rodilla en flexión**: sentadilla, escaleras, correr, saltar.
+3. **Tras descartar otras causas** de dolor anterior de rodilla (tendinopatía rotuliana, lesiones intraarticulares, inestabilidad rotuliana, dolor referido de cadera).
+
+### Precisión de los tests
+
+La mayoría de los estudios sobre tests para dolor femoropatelar tienen sesgos importantes y todavía no se puede decir cuál es el mejor [6].
+
+| Test | LR+ | LR− | Para qué sirve |
+| --- | --- | --- | --- |
+| Sentadilla que reproduce el dolor | 1,8 | 0,2 | **Descartar** si es negativa; es el test más sensible [5], [2] |
+| Inclinación rotuliana (*patellar tilt*) | 5,4 | 0,6 | Tendencia a **confirmar** si es positiva [5] |
+
+*LR+ por encima de 5 y LR− por debajo de 0,2 indican tests útiles; por encima de 10 y por debajo de 0,1, muy útiles.*
+
+### Razonamiento clínico
+
+- Si la sentadilla no reproduce el dolor, el dolor femoropatelar es poco probable [5].
+- El diagnóstico se basa en la historia y en reproducir el dolor con tareas de carga, más que en un test concreto [1], [2].
+- La imagen no ayuda a confirmarlo y solo se pide si sospechas otra patología [2].
 
 ## Diagnóstico diferencial
 

@@ -12,6 +12,7 @@ const SECCIONES = [
   'Patogenia y fisiopatología',
   'Clínica',
   'Exploración',
+  'Diagnóstico',
   'Diagnóstico diferencial',
   'Pruebas complementarias',
   'Abordaje fisioterapéutico',
@@ -66,7 +67,7 @@ for (const ruta of archivos(RAIZ)) {
   const bloques = cuerpo.split(/^## /m).slice(1);
   for (const b of bloques) {
     const titulo = b.split('\n')[0].trim();
-    if (['Abordaje fisioterapéutico', 'Etiología y factores de riesgo', 'Pruebas complementarias'].includes(titulo) && !/\[\d/.test(b))
+    if (['Abordaje fisioterapéutico', 'Etiología y factores de riesgo', 'Pruebas complementarias', 'Diagnóstico'].includes(titulo) && !/\[\d/.test(b))
       aviso(f, `la sección «${titulo}» no tiene citas`);
   }
 

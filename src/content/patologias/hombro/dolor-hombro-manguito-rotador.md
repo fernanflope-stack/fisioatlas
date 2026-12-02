@@ -69,6 +69,18 @@ referencias:
     pmid: "40409888"
     doi: 10.1016/j.jacr.2025.02.015
     tipo: guía de práctica clínica
+  - cita: "Hegedus EJ, Goode AP, Cook CE et al. Which physical examination tests provide clinicians with the most value when examining the shoulder? Update of a systematic review with meta-analysis of individual tests. Br J Sports Med. 2012;46(14):964-78."
+    pmid: "22773322"
+    doi: 10.1136/bjsports-2012-091066
+    tipo: metaanálisis
+  - cita: "Gismervik SØ, Drogset JO, Granviken F et al. Physical examination tests of the shoulder: a systematic review and meta-analysis of diagnostic test performance. BMC Musculoskelet Disord. 2017;18(1):41."
+    pmid: "28122541"
+    doi: 10.1186/s12891-017-1400-0
+    tipo: metaanálisis
+  - cita: "Zhao Q, Palani P, Kassab NS et al. Evidence-based approach to the shoulder examination for subacromial bursitis and rotator cuff tears: a systematic review and meta-analysis. BMC Musculoskelet Disord. 2024;25(1):1028."
+    pmid: "39702033"
+    doi: 10.1186/s12891-024-08144-z
+    tipo: metaanálisis
 ---
 
 ## Definición
@@ -113,6 +125,36 @@ El origen es **multifactorial** y sigue sin conocerse del todo [1]:
 4. **Fuerza y dolor contra resistencia** en rotación externa, rotación interna y abducción.
 5. **Tests provocativos** (ver panel lateral): úsalos en conjunto, porque ninguno es específico de un tejido [1].
 6. **Procedimiento de modificación de síntomas**: comprobar si el dolor cambia al recolocar la escápula, la cabeza humeral o la columna dorsal ayuda a elegir los ejercicios iniciales [1].
+
+## Diagnóstico
+
+### Criterios diagnósticos
+
+Es un **diagnóstico clínico** [1]. Se apoya en la combinación de:
+
+1. Dolor en la cara anterolateral del hombro que no baja del codo.
+2. Dolor reproducido al elevar el brazo o con rotación externa o abducción contra resistencia.
+3. **Movilidad pasiva conservada** (si la rotación externa pasiva está muy limitada, piensa en capsulitis o artrosis).
+4. Síntomas que no se reproducen con los movimientos cervicales.
+5. Ausencia de banderas rojas y de traumatismo importante.
+
+### Precisión de los tests
+
+Ningún test aislado tiene un rendimiento diagnóstico claramente superior [11]. Úsalos en conjunto y dentro del razonamiento clínico.
+
+| Test | Sensibilidad | Especificidad | Para qué sirve |
+| --- | --- | --- | --- |
+| Hawkins-Kennedy | 79 % | 59 % | Ayuda a descartar si es negativo; poco específico [10] |
+| Neer | 72 % | 60 % | Rendimiento parecido al Hawkins [10] |
+| Arco doloroso | 53 % | 76 % | Algo más útil para confirmar que para descartar [10] |
+| Test del supraespinoso (*empty can*) para rotura completa | 74 % | 77 % | El de mejor rendimiento global para rotura de espesor completo [11] |
+| Lag de rotación externa a 90° | — | — | Muy útil para **confirmar** rotura del manguito (OR diagnóstica ≈ 12,7) [12] |
+
+### Razonamiento clínico
+
+- Si los tests de provocación son negativos, la probabilidad de RCRSP baja; si son positivos, confirman poco, porque también salen positivos en otras patologías del hombro [10].
+- Un lag sign o un *drop arm* positivo, sobre todo tras un traumatismo, cambian el caso: sospecha de rotura de espesor completo y valoración de imagen y derivación [12].
+- Lo importante para tratar no es identificar el tejido exacto, sino la irritabilidad, la capacidad de carga y los factores que modifican el dolor [1].
 
 ## Diagnóstico diferencial
 

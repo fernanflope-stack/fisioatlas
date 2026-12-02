@@ -39,9 +39,9 @@ Regiones válidas (campo `region`): `cabeza-atm`, `cervical`, `hombro`, `codo`, 
 
 ## Reglas de contenido (obligatorias)
 
-1. **Copia `plantillas/ficha.md`** y respeta las 11 secciones `##` en este orden:
+1. **Copia `plantillas/ficha.md`** y respeta las 12 secciones `##` en este orden:
    Definición · Epidemiología · Etiología y factores de riesgo · Patogenia y fisiopatología ·
-   Clínica · Exploración · Diagnóstico diferencial · Pruebas complementarias ·
+   Clínica · Exploración · Diagnóstico · Diagnóstico diferencial · Pruebas complementarias ·
    Abordaje fisioterapéutico · Pronóstico · Puntos clave.
 2. **Busca la evidencia antes de escribir.** Orden de preferencia:
    guías de práctica clínica (JOSPT/APTA, KNGF, NICE, consensos BJSM) → consensos internacionales →
@@ -63,11 +63,14 @@ Regiones válidas (campo `region`): `cabeza-atm`, `cervical`, `hombro`, `codo`, 
    y la certeza de la evidencia. No exageres efectos.
 7. `nivelEvidencia`: **alto** si hay guías de calidad y metaanálisis concordantes; **moderado** si
    hay discrepancias o certeza moderada; **bajo** si se basa sobre todo en consenso de expertos.
-8. `revisado`: fecha de hoy (AAAA-MM-DD). `banderasRojas`: siempre, específicas de la región.
-9. Código CIE-11 (`cie11`) solo si lo has comprobado en https://icd.who.int/browse/es. Si no, omítelo.
-10. Redacción clara para estudiantes y fisioterapeutas: frases cortas, sin copiar párrafos de los artículos
+8. La sección **Diagnóstico** tiene tres partes: criterios diagnósticos (de un consenso o guía si existe),
+   tabla de precisión de los tests (sensibilidad, especificidad o LR, cada fila con su cita; si no hay datos,
+   pon «—» y no inventes) y razonamiento clínico (qué test sirve para descartar y cuál para confirmar).
+9. `revisado`: fecha de hoy (AAAA-MM-DD). `banderasRojas`: siempre, específicas de la región.
+10. Código CIE-11 (`cie11`) solo si lo has comprobado en https://icd.who.int/browse/es. Si no, omítelo.
+11. Redacción clara para estudiantes y fisioterapeutas: frases cortas, sin copiar párrafos de los artículos
     (parafrasea siempre), tablas para el diagnóstico diferencial.
-11. Ejecuta `npm run validar` al terminar y corrige todos los errores y avisos.
+12. Ejecuta `npm run validar` al terminar y corrige todos los errores y avisos.
 
 ## Flujo para añadir una patología
 

@@ -54,6 +54,14 @@ referencias:
     pmid: "31470826"
     doi: 10.1186/s12891-019-2750-6
     tipo: revisión sistemática
+  - cita: "Netterström-Wedin F, Matthews M, Bleakley C. Diagnostic Accuracy of Clinical Tests Assessing Ligamentous Injury of the Talocrural and Subtalar Joints: A Systematic Review With Meta-Analysis. Sports Health. 2022;14(3):336-347."
+    pmid: "34286639"
+    doi: 10.1177/19417381211029953
+    tipo: metaanálisis
+  - cita: "Beynon A, Le May S, Theroux J. Reliability and validity of physical examination tests for the assessment of ankle instability. Chiropr Man Therap. 2022;30(1):58."
+    pmid: "36536446"
+    doi: 10.1186/s12998-022-00470-0
+    tipo: revisión sistemática
 ---
 
 ## Definición
@@ -101,6 +109,32 @@ Clasificación clásica por gravedad:
 3. **Palpación** de ligamentos, maléolos, base del 5.º metatarsiano, escafoides y sindesmosis [3].
 4. **Pruebas de estabilidad** (cajón anterior, talar tilt). La valoración de la gravedad del daño ligamentoso es más fiable si se hace **de forma diferida, a los 4–5 días** de la lesión, cuando ha bajado el dolor y el edema [1].
 5. **Valoración orientada a la rehabilitación (ROAST)**: dolor, edema, rango de movimiento (sobre todo dorsiflexión), fuerza, equilibrio estático y dinámico, marcha y cuestionarios de función. Ayuda a detectar las alteraciones mecánicas y sensoriomotoras que se asocian a inestabilidad crónica [3].
+
+## Diagnóstico
+
+### Criterios diagnósticos
+
+1. **Mecanismo de inversión** del pie con dolor y edema en la cara lateral del tobillo [3].
+2. **Descartar fractura** con las reglas de Ottawa [4].
+3. **Confirmar la lesión ligamentosa** con palpación y pruebas de estabilidad, mejor de forma diferida (4–5 días) [1].
+4. **Cribar lesiones asociadas**: sindesmosis, base del 5.º metatarsiano, tendones peroneos [3].
+
+### Precisión de los tests
+
+Ningún test tiene a la vez sensibilidad y especificidad por encima del 90 % [6].
+
+| Test | Sensibilidad | Especificidad | Para qué sirve |
+| --- | --- | --- | --- |
+| Reglas de Ottawa (fractura) | ≈ 100 % | moderada | **Descartar** fractura si son negativas [4] |
+| Palpación del LPAA | 95–100 % | 0–32 % | **Descartar** lesión del LPAA si no duele [6] |
+| Cajón anterior | 54 % | 87 % | **Confirmar** lesión del LPAA si es positivo [6] |
+| Inversión forzada (*talar tilt*) | — | alta | **Confirmar** lesión del ligamento peroneocalcáneo [6] |
+
+### Razonamiento clínico
+
+- Combina palpación del LPAA (para descartar) y cajón anterior (para confirmar) [6].
+- La exploración física es más fiable a los **5 días** de la lesión que en las primeras 48 horas [7], [1].
+- Los tests no deben usarse aislados, sino junto con la historia clínica [7].
 
 ## Diagnóstico diferencial
 

@@ -34,6 +34,17 @@ referencias:
 
 ## Exploración
 
+## Diagnóstico
+
+### Criterios diagnósticos
+
+### Precisión de los tests
+
+| Test | Sensibilidad | Especificidad | Para qué sirve |
+| --- | --- | --- | --- |
+
+### Razonamiento clínico
+
 ## Diagnóstico diferencial
 
 | Entidad | Datos que la orientan |
